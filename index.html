@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>铁迹 IronPulse · 硬核撸铁记录 & Apple Watch 训练助手</title>
+  <style>
+    :root { --bg: #0a0b0e; --card: #15171d; --green: #2ee67a; --orange: #ff6b2e; --text: #f4f6fa; --muted: #9aa2b2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(46,230,122,0.14); color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+    h1 { font-size: 42px; margin: 16px 0 12px; line-height: 1.15; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 660px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 36px 0; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--green); }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--muted); }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">IRONPULSE · 铁迹 · iOS &amp; watchOS</span>
+    <h1>零卖课、全动作自由 PR<br />Apple Watch 防误触 0.5 秒极速打卡</h1>
+    <p class="lead">专为硬核力量训练者打造的极简暗黑工具：手机当训练大脑，手表防表冠误触盲按记组，支持 150+ 中英双语动作与任意自定义动作 1RM 曲线、72 小时人体肌肉疲劳热力图与智能心率恢复提醒。</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>全动作自由 PR &amp; 1RM</h3>
+        <p>不再局限杠铃四大项：任何哑铃、固定器械、绳索乃至你 10 秒新建的专属动作，都能自动追踪估算 1RM、最大重量与单组容量突破。</p>
+      </div>
+      <div class="card">
+        <h3>Watch 防表冠误触 0.5s 打卡</h3>
+        <p>训练中默认锁定数字表冠防止卧推手腕弯曲误改重量；离线优先 UUID + Lamport 时钟幂等同步，绝不丢包或重复记组。</p>
+      </div>
+      <div class="card">
+        <h3>72 小时肌肉疲劳热力图</h3>
+        <p>按主/辅肌群容量权重与指数恢复曲线渲染前后人体视图，配合 28 天日历热力图与暗黑玻璃战报卡片，一眼看清今日练哪。</p>
+      </div>
+      <div class="card">
+        <h3>隐私优先 · 零第三方追踪</h3>
+        <p>所有训练数据仅存于你的设备与私有 iCloud，进度对比照片采用本地 AES-256 加密存储，绝不上传至任何第三方服务器。</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>技术支持与反馈：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a></span>
+      <a href="/privacy">隐私政策 / Privacy Policy</a>
+      <a href="/terms">使用条款 / Terms of Use</a>
+      <span>© 2026 MatrixLoom</span>
+    </footer>
+  </div>
+</body>
+</html>
