@@ -1,57 +1,866 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>铁迹 IronPulse · 硬核撸铁记录 & Apple Watch 训练助手</title>
+  <title>IronPulse (铁迹) — Pure Strength Training Log & Apple Watch Lifting Companion</title>
+  <meta name="description" content="Zero ads, offline-first strength training tracker for iOS & Apple Watch. All-exercise 1RM & PR curves, 72h anatomical muscle fatigue heatmap, crown-lock Watch logging, Live Activity & AES-256 encrypted progress vault." />
+  <meta property="og:title" content="IronPulse — Zero Ads · Pure Progressive Overload" />
+  <meta property="og:description" content="150+ exercises, 72h anatomical muscle fatigue heatmap, Apple Watch crown-lock 0.5s set logging & smart heart-rate recovery alerts." />
+  <meta property="og:image" content="https://ironpulse.matrixloom.com/images/en/01_home.jpg" />
+  <meta property="og:url" content="https://ironpulse.matrixloom.com/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="/images/app-icon.png" />
   <style>
-    :root { --bg: #0a0b0e; --card: #15171d; --green: #2ee67a; --orange: #ff6b2e; --text: #f4f6fa; --muted: #9aa2b2; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
-    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(46,230,122,0.14); color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 1px; }
-    h1 { font-size: 42px; margin: 16px 0 12px; line-height: 1.15; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 660px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 36px 0; }
-    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 20px; }
-    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--green); }
-    .card p { margin: 0; font-size: 14px; color: var(--muted); }
-    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--muted); }
-    a { color: var(--green); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    :root {
+      --bg: #07090c;
+      --surface: #11151b;
+      --surface-hi: #171d26;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hi: rgba(46, 230, 122, 0.35);
+      --text: #f5f7fa;
+      --text-2: #9ba4b5;
+      --text-3: #687387;
+      --green: #2ee67a;
+      --orange: #ff752e;
+      --blue: #4daeff;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Ambient Glow */
+    .glow-bg {
+      position: fixed;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 980px;
+      height: 540px;
+      background: radial-gradient(ellipse at center, rgba(46, 230, 122, 0.14) 0%, rgba(255, 117, 46, 0.05) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(7, 9, 12, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 4px 14px rgba(46, 230, 122, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      background: var(--surface-hi);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--border-hi);
+      color: var(--green);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: #050806;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 24px rgba(46, 230, 122, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(46, 230, 122, 0.36);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface-hi);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      transition: border-color 0.18s ease;
+    }
+
+    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.24); }
+
+    main { position: relative; z-index: 1; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: rgba(46, 230, 122, 0.1);
+      border: 1px solid rgba(46, 230, 122, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--green) 0%, #8effbe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      color: var(--text-2);
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta .btn-primary {
+      font-size: 16px;
+      padding: 14px 26px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-3);
+      font-weight: 600;
+    }
+
+    .trust-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Hero Device Stage */
+    .device-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 10px 0;
+    }
+
+    .phone-frame {
+      width: 300px;
+      border-radius: 38px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(46, 230, 122, 0.14);
+      background: #000;
+    }
+
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .watch-float {
+      position: absolute;
+      right: 4%;
+      bottom: 24px;
+      width: 158px;
+      background: #090b0e;
+      padding: 10px;
+      border-radius: 34px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 36px rgba(46, 230, 122, 0.22);
+    }
+
+    .watch-float img {
+      display: block;
+      width: 100%;
+      border-radius: 24px;
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .sec-head .tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .sec-head p {
+      color: var(--text-2);
+      font-size: 16px;
+    }
+
+    /* Bento Features */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+      background: rgba(46, 230, 122, 0.12);
+      color: var(--green);
+    }
+
+    .card-icon.orange { background: rgba(255, 117, 46, 0.14); color: var(--orange); }
+    .card-icon.blue { background: rgba(77, 174, 255, 0.14); color: var(--blue); }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    /* Gallery Showcase */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hi);
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Watch Spotlight */
+    .watch-spotlight {
+      background: linear-gradient(135deg, rgba(20, 26, 34, 0.95), rgba(10, 13, 18, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .watch-pair {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .watch-bezel {
+      width: 185px;
+      background: #060709;
+      padding: 12px;
+      border-radius: 38px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .watch-bezel img {
+      display: block;
+      width: 100%;
+      border-radius: 26px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-top: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-2);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-card.featured {
+      border-color: var(--border-hi);
+      background: linear-gradient(180deg, rgba(46, 230, 122, 0.08), var(--surface));
+      box-shadow: 0 20px 60px rgba(46, 230, 122, 0.08);
+    }
+
+    .price-badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #050806;
+      background: var(--green);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-val {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .price-val small {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 42px 0 56px;
+      color: var(--text-3);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 920px) {
+      .hero, .watch-spotlight { grid-template-columns: 1fr; text-align: center; }
+      .hero p.lead { margin-left: auto; margin-right: auto; }
+      .hero-cta, .trust-row { justify-content: center; }
+      .bento, .pricing-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .watch-float { right: 6%; width: 132px; }
+      .check-list li { text-align: left; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">IRONPULSE · 铁迹 · iOS &amp; watchOS</span>
-    <h1>零卖课、全动作自由 PR<br />Apple Watch 防误触 0.5 秒极速打卡</h1>
-    <p class="lead">专为硬核力量训练者打造的极简暗黑工具：手机当训练大脑，手表防表冠误触盲按记组，支持 150+ 中英双语动作与任意自定义动作 1RM 曲线、72 小时人体肌肉疲劳热力图与智能心率恢复提醒。</p>
+  <div class="glow-bg"></div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>全动作自由 PR &amp; 1RM</h3>
-        <p>不再局限杠铃四大项：任何哑铃、固定器械、绳索乃至你 10 秒新建的专属动作，都能自动追踪估算 1RM、最大重量与单组容量突破。</p>
-      </div>
-      <div class="card">
-        <h3>Watch 防表冠误触 0.5s 打卡</h3>
-        <p>训练中默认锁定数字表冠防止卧推手腕弯曲误改重量；离线优先 UUID + Lamport 时钟幂等同步，绝不丢包或重复记组。</p>
-      </div>
-      <div class="card">
-        <h3>72 小时肌肉疲劳热力图</h3>
-        <p>按主/辅肌群容量权重与指数恢复曲线渲染前后人体视图，配合 28 天日历热力图与暗黑玻璃战报卡片，一眼看清今日练哪。</p>
-      </div>
-      <div class="card">
-        <h3>隐私优先 · 零第三方追踪</h3>
-        <p>所有训练数据仅存于你的设备与私有 iCloud，进度对比照片采用本地 AES-256 加密存储，绝不上传至任何第三方服务器。</p>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="/images/app-icon.png" alt="IronPulse Icon" />
+        <span data-i18n="brand">IronPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screens" data-i18n="nav.screens">Screens</a>
+        <a href="#watch" data-i18n="nav.watch">Apple Watch</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">中文</button>
+        <a class="btn-primary" href="https://apps.apple.com/app/id6843882263" target="_blank" rel="noopener" data-i18n="nav.cta">App Store</a>
       </div>
     </div>
+  </header>
 
-    <footer>
-      <span>技术支持与反馈：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a></span>
-      <a href="/privacy">隐私政策 / Privacy Policy</a>
-      <a href="/terms">使用条款 / Terms of Use</a>
-      <span>© 2026 MatrixLoom</span>
-    </footer>
-  </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">ZERO ADS · OFFLINE FIRST · iOS &amp; WATCHOS</div>
+        <h1 data-i18n-html="hero.title">Pure Strength.<br/><span>Zero Distraction.</span></h1>
+        <p class="lead" data-i18n="hero.lead">
+          Built for serious lifters who graduated from video classes. Track 1RM &amp; PR curves across 150+ movements, visualize 72-hour anatomical muscle fatigue, and log sets on Apple Watch in 0.5 seconds without crown mis-taps.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="https://apps.apple.com/app/id6843882263" target="_blank" rel="noopener" data-i18n="hero.cta">Download on App Store</a>
+          <a class="btn-secondary" href="#watch" data-i18n="hero.secondary">Explore Apple Watch</a>
+        </div>
+        <div class="trust-row">
+          <span><i class="trust-dot"></i><em data-i18n="trust.1" style="font-style:normal">No Account Required</em></span>
+          <span><i class="trust-dot"></i><em data-i18n="trust.2" style="font-style:normal">Apple Health (HealthKit)</em></span>
+          <span><i class="trust-dot"></i><em data-i18n="trust.3" style="font-style:normal">AES-256 Local Photo Vault</em></span>
+          <span><i class="trust-dot"></i><em data-i18n="trust.4" style="font-style:normal">5 Global Languages</em></span>
+        </div>
+      </div>
+
+      <div class="device-stage">
+        <div class="phone-frame">
+          <img id="heroPhoneImg" src="/images/en/01_home.jpg" alt="IronPulse iPhone Workout Home" />
+        </div>
+        <div class="watch-float">
+          <img id="heroWatchImg" src="/images/en/watch_01.png" alt="IronPulse Apple Watch Active Set" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento -->
+    <section id="features" class="container">
+      <div class="sec-head">
+        <div class="tag" data-i18n="feat.tag">ENGINEERED FOR HEAVY IRON</div>
+        <h2 data-i18n="feat.title">Everything you need in the rack. Nothing you don't.</h2>
+        <p data-i18n="feat.sub">No coaching upsells, no social noise. Every screen is built for dark-mode legibility and one-handed speed between sets.</p>
+      </div>
+
+      <div class="bento">
+        <div class="card">
+          <div class="card-icon orange">📈</div>
+          <h3 data-i18n="f1.t">All-Exercise 1RM &amp; PR Curves</h3>
+          <p data-i18n="f1.d">Not just Squat, Bench, and Deadlift. Automatically tracks estimated 1RM (Epley / Brzycki), max weight, and set volume across 150+ built-in exercises and 10-second custom moves.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 data-i18n="f2.t">72h Anatomical Muscle Heatmap</h3>
+          <p data-i18n="f2.d">Sculpted front and back anatomical heatmaps plus a 28-day volume calendar show which muscle groups are fresh and ready to train today.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">⌚</div>
+          <h3 data-i18n="f3.t">Crown-Lock Watch Companion</h3>
+          <p data-i18n="f3.d">Locks the Digital Crown during sets so wrist extension on heavy bench presses never corrupts your weight. Offline-first Lamport clock sync ensures zero dropped sets.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏝️</div>
+          <h3 data-i18n="f4.t">Lock Screen Live Activity &amp; Plates</h3>
+          <p data-i18n="f4.d">Check sets, run your rest countdown, and complete sets right on the Lock Screen or Dynamic Island—paired with an IPF color-coded barbell plate calculator.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon orange">❤️</div>
+          <h3 data-i18n="f5.t">Apple Health &amp; Smart HR Rest</h3>
+          <p data-i18n="f5.d">Reads live heart rate on Apple Watch to buzz when your pulse drops to your recovery threshold, and writes completed strength sessions &amp; body weight to Apple Health.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">🔒</div>
+          <h3 data-i18n="f6.t">AES-256 Encrypted Progress Vault</h3>
+          <p data-i18n="f6.d">Compare Before/After physique progress photos stored strictly on-device with AES-256-GCM encryption. Never uploaded to third-party servers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screens Gallery -->
+    <section id="screens" class="container">
+      <div class="sec-head">
+        <div class="tag" data-i18n="scr.tag">CRAFTED FOR OLED DARK MODE</div>
+        <h2 data-i18n="scr.title">See IronPulse in action</h2>
+        <p data-i18n="scr.sub">High-contrast typography, instant set auto-prefill, and shareable 3x HD dark-glass workout reports.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="shot-card"><img data-shot="02_workout.jpg" src="/images/en/02_workout.jpg" alt="Active Workout" /></div>
+        <div class="shot-card"><img data-shot="03_heatmap.jpg" src="/images/en/03_heatmap.jpg" alt="72h Muscle Fatigue Heatmap" /></div>
+        <div class="shot-card"><img data-shot="04_pr_curve.jpg" src="/images/en/04_pr_curve.jpg" alt="PR & 1RM Curve" /></div>
+        <div class="shot-card"><img data-shot="06_share.jpg" src="/images/en/06_share.jpg" alt="Shareable Workout Report" /></div>
+      </div>
+    </section>
+
+    <!-- Apple Watch Spotlight -->
+    <section id="watch" class="container">
+      <div class="watch-spotlight">
+        <div>
+          <div class="eyebrow" data-i18n="watch.tag">BUILT FOR THE WRIST</div>
+          <h2 style="font-size: clamp(26px, 3.2vw, 36px); font-weight: 900; margin-bottom: 14px;" data-i18n="watch.title">Leave your phone in your gym bag.</h2>
+          <p style="color: var(--text-2); font-size: 16px;" data-i18n="watch.sub">
+            Most gym apps turn your Apple Watch into a fragile remote. IronPulse runs an independent workout state machine on your wrist—fast, sweat-proof, and immune to wrist-extension mis-taps.
+          </p>
+          <ul class="check-list">
+            <li data-i18n="watch.b1">Digital Crown locks automatically during sets; tap weight/reps explicitly to unlock</li>
+            <li data-i18n="watch.b2">Giant 0.5-second Complete Set button + watchOS Double Tap hand gesture shortcut</li>
+            <li data-i18n="watch.b3">Smart Heart-Rate Recovery mode vibrates the exact moment your heart rate drops to target BPM</li>
+            <li data-i18n="watch.b4">Instant exercise queue switcher when a rack or bench is taken at peak gym hours</li>
+          </ul>
+        </div>
+        <div class="watch-pair">
+          <div class="watch-bezel"><img id="watchImg1" src="/images/en/watch_01.png" alt="Watch Active Set" /></div>
+          <div class="watch-bezel"><img id="watchImg2" src="/images/en/watch_02.png" alt="Watch Heart Rate Recovery" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="container">
+      <div class="sec-head">
+        <div class="tag" data-i18n="price.tag">HONEST PRICING · GENEROUS FREE TIER</div>
+        <h2 data-i18n="price.title">Start free. Upgrade only if you want more.</h2>
+        <p data-i18n="price.sub">Unlimited workout logging, 150+ exercises, and the plate calculator are free forever. Unlock unlimited PR history, 72h heatmaps, and Watch HR alerts with IronPulse Pro.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div style="font-weight:800; color:var(--text-2);" data-i18n="p1.name">Monthly Pro</div>
+          <div class="price-val" data-i18n-html="p1.val">$1.99 <small>/ mo</small></div>
+          <p style="color:var(--text-2); font-size:14px;" data-i18n="p1.desc">Flexible monthly subscription. Cancel anytime in Apple Account Settings.</p>
+        </div>
+        <div class="price-card featured">
+          <span class="price-badge" data-i18n="p2.badge">Best Value</span>
+          <div style="font-weight:800;" data-i18n="p2.name">Yearly Pro</div>
+          <div class="price-val" data-i18n-html="p2.val">$9.99 <small>/ yr</small></div>
+          <p style="color:var(--text-2); font-size:14px;" data-i18n="p2.desc">Full unlimited PR curves, 72h muscle fatigue heatmap, Watch HR alerts &amp; premium share themes.</p>
+        </div>
+        <div class="price-card">
+          <div style="font-weight:800; color:var(--text-2);" data-i18n="p3.name">Lifetime Unlock</div>
+          <div class="price-val" data-i18n-html="p3.val">$24.99 <small>once</small></div>
+          <p style="color:var(--text-2); font-size:14px;" data-i18n="p3.desc">One-time purchase. Own IronPulse Pro forever including upcoming V2 Watch sensor upgrades.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 IronPulse (MatrixLoom). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/privacy" data-i18n="foot.privacy">Privacy Policy</a>
+        <a href="/terms" data-i18n="foot.terms">Terms of Use (EULA)</a>
+        <a href="mailto:support@matrixloom.com" data-i18n="foot.support">Support: support@matrixloom.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      en: {
+        brand: "IronPulse",
+        toggle: "中文",
+        "nav.features": "Features",
+        "nav.screens": "Screens",
+        "nav.watch": "Apple Watch",
+        "nav.pricing": "Pricing",
+        "nav.privacy": "Privacy",
+        "nav.cta": "App Store",
+        "hero.eyebrow": "ZERO ADS · OFFLINE FIRST · iOS & WATCHOS",
+        "hero.title": "Pure Strength.<br/><span>Zero Distraction.</span>",
+        "hero.lead": "Built for serious lifters who graduated from video classes. Track 1RM & PR curves across 150+ movements, visualize 72-hour anatomical muscle fatigue, and log sets on Apple Watch in 0.5 seconds without crown mis-taps.",
+        "hero.cta": "Download on App Store",
+        "hero.secondary": "Explore Apple Watch",
+        "trust.1": "No Account Required",
+        "trust.2": "Apple Health (HealthKit)",
+        "trust.3": "AES-256 Local Photo Vault",
+        "trust.4": "5 Global Languages",
+        "feat.tag": "ENGINEERED FOR HEAVY IRON",
+        "feat.title": "Everything you need in the rack. Nothing you don't.",
+        "feat.sub": "No coaching upsells, no social noise. Every screen is built for dark-mode legibility and one-handed speed between sets.",
+        "f1.t": "All-Exercise 1RM & PR Curves",
+        "f1.d": "Not just Squat, Bench, and Deadlift. Automatically tracks estimated 1RM (Epley / Brzycki), max weight, and set volume across 150+ built-in exercises and 10-second custom moves.",
+        "f2.t": "72h Anatomical Muscle Heatmap",
+        "f2.d": "Sculpted front and back anatomical heatmaps plus a 28-day volume calendar show which muscle groups are fresh and ready to train today.",
+        "f3.t": "Crown-Lock Watch Companion",
+        "f3.d": "Locks the Digital Crown during sets so wrist extension on heavy bench presses never corrupts your weight. Offline-first Lamport clock sync ensures zero dropped sets.",
+        "f4.t": "Lock Screen Live Activity & Plates",
+        "f4.d": "Check sets, run your rest countdown, and complete sets right on the Lock Screen or Dynamic Island—paired with an IPF color-coded barbell plate calculator.",
+        "f5.t": "Apple Health & Smart HR Rest",
+        "f5.d": "Reads live heart rate on Apple Watch to buzz when your pulse drops to your recovery threshold, and writes completed strength sessions & body weight to Apple Health.",
+        "f6.t": "AES-256 Encrypted Progress Vault",
+        "f6.d": "Compare Before/After physique progress photos stored strictly on-device with AES-256-GCM encryption. Never uploaded to third-party servers.",
+        "scr.tag": "CRAFTED FOR OLED DARK MODE",
+        "scr.title": "See IronPulse in action",
+        "scr.sub": "High-contrast typography, instant set auto-prefill, and shareable 3x HD dark-glass workout reports.",
+        "watch.tag": "BUILT FOR THE WRIST",
+        "watch.title": "Leave your phone in your gym bag.",
+        "watch.sub": "Most gym apps turn your Apple Watch into a fragile remote. IronPulse runs an independent workout state machine on your wrist—fast, sweat-proof, and immune to wrist-extension mis-taps.",
+        "watch.b1": "Digital Crown locks automatically during sets; tap weight/reps explicitly to unlock",
+        "watch.b2": "Giant 0.5-second Complete Set button + watchOS Double Tap hand gesture shortcut",
+        "watch.b3": "Smart Heart-Rate Recovery mode vibrates the exact moment your heart rate drops to target BPM",
+        "watch.b4": "Instant exercise queue switcher when a rack or bench is taken at peak gym hours",
+        "price.tag": "HONEST PRICING · GENEROUS FREE TIER",
+        "price.title": "Start free. Upgrade only if you want more.",
+        "price.sub": "Unlimited workout logging, 150+ exercises, and the plate calculator are free forever. Unlock unlimited PR history, 72h heatmaps, and Watch HR alerts with IronPulse Pro.",
+        "p1.name": "Monthly Pro",
+        "p1.val": "$1.99 <small>/ mo</small>",
+        "p1.desc": "Flexible monthly subscription. Cancel anytime in Apple Account Settings.",
+        "p2.badge": "Best Value",
+        "p2.name": "Yearly Pro",
+        "p2.val": "$9.99 <small>/ yr</small>",
+        "p2.desc": "Full unlimited PR curves, 72h muscle fatigue heatmap, Watch HR alerts & premium share themes.",
+        "p3.name": "Lifetime Unlock",
+        "p3.val": "$24.99 <small>once</small>",
+        "p3.desc": "One-time purchase. Own IronPulse Pro forever including upcoming V2 Watch sensor upgrades.",
+        "foot.privacy": "Privacy Policy",
+        "foot.terms": "Terms of Use (EULA)",
+        "foot.support": "Support: support@matrixloom.com"
+      },
+      zh: {
+        brand: "铁迹 IronPulse",
+        toggle: "EN",
+        "nav.features": "核心特性",
+        "nav.screens": "界面预览",
+        "nav.watch": "Apple Watch",
+        "nav.pricing": "透明定价",
+        "nav.privacy": "隐私政策",
+        "nav.cta": "App Store 下载",
+        "hero.eyebrow": "零卖课 · 离线优先 · iOS & Apple Watch",
+        "hero.title": "纯黑极简，<br/><span>专注每一次渐进超负荷。</span>",
+        "hero.lead": "专为从操课毕业的硬核撸铁党打造：150+ 动作全自由 PR 与 1RM 曲线、72 小时高精度人体肌肉疲劳热力图、Apple Watch 防表冠误触 0.5 秒极速打卡与智能心率恢复震动提醒。",
+        "hero.cta": "前往 App Store 下载",
+        "hero.secondary": "了解 Apple Watch 端",
+        "trust.1": "无需注册登录",
+        "trust.2": "Apple HealthKit 集成",
+        "trust.3": "本地 AES-256 加密相册",
+        "trust.4": "全球 5 语支持",
+        "feat.tag": "为铁馆深蹲架而生",
+        "feat.title": "专注举铁所需的一切，拿掉所有打扰。",
+        "feat.sub": "没有卖课弹窗、没有花哨社交。每一块卡片都为深色高对比度与组间单手盲操作打磨。",
+        "f1.t": "全动作自由 PR & 1RM 曲线",
+        "f1.d": "不止杠铃三大项！覆盖 150+ 力量动作及 10 秒新建自定义动作，自动追踪估算 1RM（Epley / Brzycki）、单次最大重量与单组最大容量。",
+        "f2.t": "72 小时人体解剖肌肉热力图",
+        "f2.d": "前后雕刻级肌肉解剖热力图搭配 28 天训练日历，一眼看穿哪个肌群已满血恢复、今天该练哪。",
+        "f3.t": "Apple Watch 防表冠误触打卡",
+        "f3.d": "推举中默认锁定数字表冠，彻底杜绝卧推手腕背屈误改重量；离线优先 Lamport 逻辑时钟幂等同步，绝不丢包重记。",
+        "f4.t": "锁屏灵动岛 & IPF 配片计算器",
+        "f4.d": "不解锁手机即可在锁屏与灵动岛看组数、倒计时并一键完成本组；内置 IPF 国际标准配色单边杠铃配片器。",
+        "f5.t": "Apple 健康 & 智能心率恢复",
+        "f5.d": "手表实时读取心率，回落至目标阈值自动震动提示开下一组；力量训练与体重体脂自动同步至 Apple 健康。",
+        "f6.t": "本地 AES-256 加密进度相册",
+        "f6.d": "支持 Before / After 身材进度对比，所有照片仅加密存储于本机沙盒，绝不上传任何第三方服务器。",
+        "scr.tag": "OLED 纯黑暗黑质感",
+        "scr.title": "一睹《铁迹》实机界面",
+        "scr.sub": "自动预填上次重量与次数、组间倒计时浮动条与 3x 高清暗黑玻璃质感复盘战报。",
+        "watch.tag": "真正为手腕设计的力量记录器",
+        "watch.title": "手机放包里，全程只抬腕。",
+        "watch.sub": "告别脆弱的手机遥控器模式。铁迹手表端拥有独立离线训练状态机，大按钮、防误触、心率驱动休息提醒。",
+        "watch.b1": "训练中默认锁定数字表冠，点击数字框才显式解锁，卧推再也不误改重量",
+        "watch.b2": "超大绿色 0.5 秒完成本组按钮，支持 watchOS 双指互点手势盲按打卡",
+        "watch.b3": "智能心率恢复模式：心率回落至恢复阈值瞬间震动提醒开下一组",
+        "watch.b4": "健身房高峰器械被占？右滑动作队列一键临时切换其他动作",
+        "price.tag": "透明定价 · 慷慨免费版",
+        "price.title": "免费版即可无限记录，按需升级 Pro。",
+        "price.sub": "无限日常训练记录、150+ 动作库与杠铃配片器永久免费；升级 Pro 解锁全动作无限历史 PR 曲线、72h 热力图与手表心率提醒。",
+        "p1.name": "月度会员",
+        "p1.val": "¥12 <small>/ 月</small>",
+        "p1.desc": "按月灵活订阅，随时可在系统「设置 → Apple 账户 → 订阅」管理或取消。",
+        "p2.badge": "主力推荐",
+        "p2.name": "年度会员",
+        "p2.val": "¥68 <small>/ 年</small>",
+        "p2.desc": "折合约 ¥5.6/月，解锁全动作无限 PR 曲线、72h 肌肉热力图、心率恢复提醒与高清战报主题。",
+        "p3.name": "永久买断",
+        "p3.val": "¥168 <small>一次性</small>",
+        "p3.desc": "一次付费终身有效，免费包含后续 V2 Apple Watch 传感器自动计次与 VBT 升级。",
+        "foot.privacy": "隐私政策",
+        "foot.terms": "使用条款 (EULA)",
+        "foot.support": "技术支持：support@matrixloom.com"
+      }
+    };
+
+    let currentLang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+      const t = DICT[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-html");
+        if (t[k]) el.innerHTML = t[k];
+      });
+      document.getElementById("langToggle").textContent = t.toggle;
+      const folder = lang === "zh" ? "zh" : "en";
+      document.getElementById("heroPhoneImg").src = `/images/${folder}/01_home.jpg`;
+      document.getElementById("heroWatchImg").src = `/images/${folder}/watch_01.png`;
+      document.getElementById("watchImg1").src = `/images/${folder}/watch_01.png`;
+      document.getElementById("watchImg2").src = `/images/${folder}/watch_02.png`;
+      document.querySelectorAll("[data-shot]").forEach((img) => {
+        img.src = `/images/${folder}/${img.getAttribute("data-shot")}`;
+      });
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "zh" : "en");
+    });
+
+    applyLang(currentLang);
+  </script>
 </body>
 </html>
