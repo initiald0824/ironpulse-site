@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IronPulse (铁迹) — Pure Strength Training Log & Apple Watch Lifting Companion</title>
-  <meta name="description" content="Zero ads, offline-first strength training tracker for iOS & Apple Watch. All-exercise 1RM & PR curves, 72h anatomical muscle fatigue heatmap, crown-lock Watch logging, Live Activity & AES-256 encrypted progress vault." />
+  <meta name="description" content="Zero ads, offline-first strength training tracker for iOS & Apple Watch. All-exercise 1RM & PR curves, 72-hour training load heatmap, crown-lock Watch logging, Live Activity & AES-256 encrypted progress vault." />
   <meta property="og:title" content="IronPulse — Zero Ads · Pure Progressive Overload" />
-  <meta property="og:description" content="150+ exercises, 72h anatomical muscle fatigue heatmap, Apple Watch crown-lock 0.5s set logging & smart heart-rate recovery alerts." />
+  <meta property="og:description" content="150+ exercises, 72-hour training load heatmap, Apple Watch crown-lock 0.5s set logging & smart heart-rate recovery alerts." />
   <meta property="og:image" content="https://ironpulse.matrixloom.com/images/en/01_home.jpg" />
   <meta property="og:url" content="https://ironpulse.matrixloom.com/" />
   <meta property="og:type" content="website" />
@@ -548,7 +548,8 @@
         <a href="#screens" data-i18n="nav.screens">Screens</a>
         <a href="#watch" data-i18n="nav.watch">Apple Watch</a>
         <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-        <a href="/privacy" data-i18n="nav.privacy">Privacy</a>
+        <a href="#support" data-i18n="nav.support">Support</a>
+        <a href="/privacy" id="navPrivacyLink" data-i18n="nav.privacy">Privacy</a>
       </nav>
       <div class="nav-actions">
         <button class="lang-btn" id="langToggle" type="button">中文</button>
@@ -564,7 +565,7 @@
         <div class="eyebrow" data-i18n="hero.eyebrow">ZERO ADS · OFFLINE FIRST · iOS &amp; WATCHOS</div>
         <h1 data-i18n-html="hero.title">Pure Strength.<br/><span>Zero Distraction.</span></h1>
         <p class="lead" data-i18n="hero.lead">
-          Built for serious lifters who graduated from video classes. Track 1RM &amp; PR curves across 150+ movements, visualize 72-hour anatomical muscle fatigue, and log sets on Apple Watch in 0.5 seconds without crown mis-taps.
+          Built for serious lifters who graduated from video classes. Track 1RM &amp; PR curves across 150+ movements, visualize 72-hour training load across muscle groups, and log sets on Apple Watch in 0.5 seconds without crown mis-taps.
         </p>
         <div class="hero-cta">
           <a class="btn-primary" href="https://apps.apple.com/app/id6843882263" target="_blank" rel="noopener" data-i18n="hero.cta">Download on App Store</a>
@@ -574,7 +575,7 @@
           <span><i class="trust-dot"></i><em data-i18n="trust.1" style="font-style:normal">No Account Required</em></span>
           <span><i class="trust-dot"></i><em data-i18n="trust.2" style="font-style:normal">Apple Health (HealthKit)</em></span>
           <span><i class="trust-dot"></i><em data-i18n="trust.3" style="font-style:normal">AES-256 Local Photo Vault</em></span>
-          <span><i class="trust-dot"></i><em data-i18n="trust.4" style="font-style:normal">5 Global Languages</em></span>
+          <span><i class="trust-dot"></i><em data-i18n="trust.4" style="font-style:normal">5 Languages · 8 in v1.0.3</em></span>
         </div>
       </div>
 
@@ -604,13 +605,13 @@
         </div>
         <div class="card">
           <div class="card-icon">🔥</div>
-          <h3 data-i18n="f2.t">72h Anatomical Muscle Heatmap</h3>
-          <p data-i18n="f2.d">Sculpted front and back anatomical heatmaps plus a 28-day volume calendar show which muscle groups are fresh and ready to train today.</p>
+          <h3 data-i18n="f2.t">72-Hour Training Load Heatmap</h3>
+          <p data-i18n="f2.d">Front and back anatomical heatmaps plus a 28-day volume calendar visualize your recent 72-hour training load across muscle groups so you can plan your next split.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">⌚</div>
           <h3 data-i18n="f3.t">Crown-Lock Watch Companion</h3>
-          <p data-i18n="f3.d">Locks the Digital Crown during sets so wrist extension on heavy bench presses never corrupts your weight. Offline-first Lamport clock sync ensures zero dropped sets.</p>
+          <p data-i18n="f3.d">Locks the Digital Crown during sets so wrist extension on heavy bench presses does not change your weight. Queues offline sets locally on your Watch and syncs back once reconnected.</p>
         </div>
         <div class="card">
           <div class="card-icon">🏝️</div>
@@ -620,7 +621,7 @@
         <div class="card">
           <div class="card-icon orange">❤️</div>
           <h3 data-i18n="f5.t">Apple Health &amp; Smart HR Rest</h3>
-          <p data-i18n="f5.d">Reads live heart rate on Apple Watch to buzz when your pulse drops to your recovery threshold, and writes completed strength sessions &amp; body weight to Apple Health.</p>
+          <p data-i18n="f5.d">With your permission, reads live heart rate on Apple Watch for recovery alerts and optionally writes completed strength sessions, body weight, and body fat percentage to Apple Health.</p>
         </div>
         <div class="card">
           <div class="card-icon blue">🔒</div>
@@ -673,25 +674,40 @@
       <div class="sec-head">
         <div class="tag" data-i18n="price.tag">HONEST PRICING · GENEROUS FREE TIER</div>
         <h2 data-i18n="price.title">Start free. Upgrade only if you want more.</h2>
-        <p data-i18n="price.sub">Unlimited workout logging, 150+ exercises, and the plate calculator are free forever. Unlock unlimited PR history, 72h heatmaps, and Watch HR alerts with IronPulse Pro.</p>
+        <p data-i18n="price.sub">Unlimited workout logging, 150+ exercises, up to 4 custom plans, 30-day history &amp; recent PRs, 72-hour training load heatmap, and the plate calculator are free. Upgrade to IronPulse Pro for unlimited custom plans, full history beyond 30 days, long-term PR curves, and premium share themes.</p>
       </div>
       <div class="pricing-grid">
         <div class="price-card">
           <div style="font-weight:800; color:var(--text-2);" data-i18n="p1.name">Monthly Pro</div>
-          <div class="price-val" data-i18n-html="p1.val">$1.99 <small>/ mo</small></div>
-          <p style="color:var(--text-2); font-size:14px;" data-i18n="p1.desc">Flexible monthly subscription. Cancel anytime in Apple Account Settings.</p>
+          <div class="price-val" data-i18n-html="p1.val">$1.99 <small>/ mo (US example)</small></div>
+          <p style="color:var(--text-2); font-size:14px;" data-i18n="p1.desc">Flexible auto-renewing monthly subscription. Cancel at least 24 hours before renewal in Apple Account Settings.</p>
         </div>
         <div class="price-card featured">
           <span class="price-badge" data-i18n="p2.badge">Best Value</span>
           <div style="font-weight:800;" data-i18n="p2.name">Yearly Pro</div>
-          <div class="price-val" data-i18n-html="p2.val">$9.99 <small>/ yr</small></div>
-          <p style="color:var(--text-2); font-size:14px;" data-i18n="p2.desc">Full unlimited PR curves, 72h muscle fatigue heatmap, Watch HR alerts &amp; premium share themes.</p>
+          <div class="price-val" data-i18n-html="p2.val">$9.99 <small>/ yr (US example)</small></div>
+          <p style="color:var(--text-2); font-size:14px;" data-i18n="p2.desc">Unlocks unlimited custom plans, complete workout history, long-term PR curves &amp; premium share themes.</p>
         </div>
         <div class="price-card">
           <div style="font-weight:800; color:var(--text-2);" data-i18n="p3.name">Lifetime Unlock</div>
-          <div class="price-val" data-i18n-html="p3.val">$24.99 <small>once</small></div>
-          <p style="color:var(--text-2); font-size:14px;" data-i18n="p3.desc">One-time purchase. Own IronPulse Pro forever including upcoming V2 Watch sensor upgrades.</p>
+          <div class="price-val" data-i18n-html="p3.val">$24.99 <small>once (US example)</small></div>
+          <p style="color:var(--text-2); font-size:14px;" data-i18n="p3.desc">One-time non-consumable purchase for permanent IronPulse Pro access. If you already hold an active subscription, remember to cancel it in Apple Account Settings.</p>
         </div>
+      </div>
+      <p style="text-align:center; color:var(--text-3); font-size:13px; margin-top:20px;" data-i18n="price.note">Prices shown above are US App Store examples. Check your local App Store inside IronPulse for exact regional currency and pricing.</p>
+    </section>
+
+    <!-- Support & Device Transfer -->
+    <section id="support" class="container" style="padding-top: 24px;">
+      <div class="card" style="padding: 32px;">
+        <div class="tag" style="font-size:12px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--green); margin-bottom:10px;" data-i18n="sup.tag">SUPPORT &amp; DEVICE TRANSFER</div>
+        <h2 style="font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-bottom: 12px;" data-i18n="sup.title">Need help or switching to a new iPhone?</h2>
+        <p style="color: var(--text-2); font-size: 15px; margin-bottom: 14px;" data-i18n="sup.backup">
+          Exercise catalog and plans can sync via personal iCloud, while workout logs, sets, PR history, body measurements, and encrypted progress photos stay local on-device. Before switching or resetting your iPhone, export a manual JSON backup in Settings → Data Backup and import it on your new device before wiping the old one.
+        </p>
+        <p style="color: var(--text-2); font-size: 15px;" data-i18n-html="sup.contact">
+          Private Support Email: <a href="mailto:support@matrixloom.com" style="color:var(--green); font-weight:700;">support@matrixloom.com</a> (please include your IronPulse version, iOS/watchOS version, and issue steps; avoid attaching private physique photos). Full storage details are in our <a href="/privacy" style="color:var(--green); font-weight:700;">Privacy Policy</a>.
+        </p>
       </div>
     </section>
   </main>
@@ -700,8 +716,8 @@
     <div class="container footer-inner">
       <div>© 2026 IronPulse (MatrixLoom). All rights reserved.</div>
       <div class="footer-links">
-        <a href="/privacy" data-i18n="foot.privacy">Privacy Policy</a>
-        <a href="/terms" data-i18n="foot.terms">Terms of Use (EULA)</a>
+        <a href="/privacy" id="footPrivacyLink" data-i18n="foot.privacy">Privacy Policy</a>
+        <a href="/terms" id="footTermsLink" data-i18n="foot.terms">Terms of Use (EULA)</a>
         <a href="mailto:support@matrixloom.com" data-i18n="foot.support">Support: support@matrixloom.com</a>
       </div>
     </div>
@@ -716,30 +732,31 @@
         "nav.screens": "Screens",
         "nav.watch": "Apple Watch",
         "nav.pricing": "Pricing",
+        "nav.support": "Support",
         "nav.privacy": "Privacy",
         "nav.cta": "App Store",
         "hero.eyebrow": "ZERO ADS · OFFLINE FIRST · iOS & WATCHOS",
         "hero.title": "Pure Strength.<br/><span>Zero Distraction.</span>",
-        "hero.lead": "Built for serious lifters who graduated from video classes. Track 1RM & PR curves across 150+ movements, visualize 72-hour anatomical muscle fatigue, and log sets on Apple Watch in 0.5 seconds without crown mis-taps.",
+        "hero.lead": "Built for serious lifters who graduated from video classes. Track 1RM & PR curves across 150+ movements, visualize 72-hour training load across muscle groups, and log sets on Apple Watch in 0.5 seconds without crown mis-taps.",
         "hero.cta": "Download on App Store",
         "hero.secondary": "Explore Apple Watch",
         "trust.1": "No Account Required",
         "trust.2": "Apple Health (HealthKit)",
         "trust.3": "AES-256 Local Photo Vault",
-        "trust.4": "5 Global Languages",
+        "trust.4": "5 Languages · 8 in v1.0.3",
         "feat.tag": "ENGINEERED FOR HEAVY IRON",
         "feat.title": "Everything you need in the rack. Nothing you don't.",
         "feat.sub": "No coaching upsells, no social noise. Every screen is built for dark-mode legibility and one-handed speed between sets.",
         "f1.t": "All-Exercise 1RM & PR Curves",
         "f1.d": "Not just Squat, Bench, and Deadlift. Automatically tracks estimated 1RM (Epley / Brzycki), max weight, and set volume across 150+ built-in exercises and 10-second custom moves.",
-        "f2.t": "72h Anatomical Muscle Heatmap",
-        "f2.d": "Sculpted front and back anatomical heatmaps plus a 28-day volume calendar show which muscle groups are fresh and ready to train today.",
+        "f2.t": "72-Hour Training Load Heatmap",
+        "f2.d": "Front and back anatomical heatmaps plus a 28-day volume calendar visualize your recent 72-hour training load across muscle groups so you can plan your next split.",
         "f3.t": "Crown-Lock Watch Companion",
-        "f3.d": "Locks the Digital Crown during sets so wrist extension on heavy bench presses never corrupts your weight. Offline-first Lamport clock sync ensures zero dropped sets.",
+        "f3.d": "Locks the Digital Crown during sets so wrist extension on heavy bench presses does not change your weight. Queues offline sets locally on your Watch and syncs back once reconnected.",
         "f4.t": "Lock Screen Live Activity & Plates",
         "f4.d": "Check sets, run your rest countdown, and complete sets right on the Lock Screen or Dynamic Island—paired with an IPF color-coded barbell plate calculator.",
         "f5.t": "Apple Health & Smart HR Rest",
-        "f5.d": "Reads live heart rate on Apple Watch to buzz when your pulse drops to your recovery threshold, and writes completed strength sessions & body weight to Apple Health.",
+        "f5.d": "With your permission, reads live heart rate on Apple Watch for recovery alerts and optionally writes completed strength sessions, body weight, and body fat percentage to Apple Health.",
         "f6.t": "AES-256 Encrypted Progress Vault",
         "f6.d": "Compare Before/After physique progress photos stored strictly on-device with AES-256-GCM encryption. Never uploaded to third-party servers.",
         "scr.tag": "CRAFTED FOR OLED DARK MODE",
@@ -754,17 +771,22 @@
         "watch.b4": "Instant exercise queue switcher when a rack or bench is taken at peak gym hours",
         "price.tag": "HONEST PRICING · GENEROUS FREE TIER",
         "price.title": "Start free. Upgrade only if you want more.",
-        "price.sub": "Unlimited workout logging, 150+ exercises, and the plate calculator are free forever. Unlock unlimited PR history, 72h heatmaps, and Watch HR alerts with IronPulse Pro.",
+        "price.sub": "Unlimited workout logging, 150+ exercises, up to 4 custom plans, 30-day history & recent PRs, 72-hour training load heatmap, and the plate calculator are free. Upgrade to IronPulse Pro for unlimited custom plans, full history beyond 30 days, long-term PR curves, and premium share themes.",
         "p1.name": "Monthly Pro",
-        "p1.val": "$1.99 <small>/ mo</small>",
-        "p1.desc": "Flexible monthly subscription. Cancel anytime in Apple Account Settings.",
+        "p1.val": "$1.99 <small>/ mo (US example)</small>",
+        "p1.desc": "Flexible auto-renewing monthly subscription. Cancel at least 24 hours before renewal in Apple Account Settings.",
         "p2.badge": "Best Value",
         "p2.name": "Yearly Pro",
-        "p2.val": "$9.99 <small>/ yr</small>",
-        "p2.desc": "Full unlimited PR curves, 72h muscle fatigue heatmap, Watch HR alerts & premium share themes.",
+        "p2.val": "$9.99 <small>/ yr (US example)</small>",
+        "p2.desc": "Unlocks unlimited custom plans, complete workout history, long-term PR curves & premium share themes.",
         "p3.name": "Lifetime Unlock",
-        "p3.val": "$24.99 <small>once</small>",
-        "p3.desc": "One-time purchase. Own IronPulse Pro forever including upcoming V2 Watch sensor upgrades.",
+        "p3.val": "$24.99 <small>once (US example)</small>",
+        "p3.desc": "One-time non-consumable purchase for permanent IronPulse Pro access. If you already hold an active subscription, remember to cancel it in Apple Account Settings.",
+        "price.note": "Prices shown above are US App Store examples. Check your local App Store inside IronPulse for exact regional currency and pricing.",
+        "sup.tag": "SUPPORT & DEVICE TRANSFER",
+        "sup.title": "Need help or switching to a new iPhone?",
+        "sup.backup": "Exercise catalog and plans can sync via personal iCloud, while workout logs, sets, PR history, body measurements, and encrypted progress photos stay local on-device. Before switching or resetting your iPhone, export a manual JSON backup in Settings → Data Backup and import it on your new device before wiping the old one.",
+        "sup.contact": 'Private Support Email: <a href="mailto:support@matrixloom.com" style="color:var(--green); font-weight:700;">support@matrixloom.com</a> (please include your IronPulse version, iOS/watchOS version, and issue steps; avoid attaching private physique photos). Full storage details are in our <a href="/privacy/?lang=en" style="color:var(--green); font-weight:700;">Privacy Policy</a>.',
         "foot.privacy": "Privacy Policy",
         "foot.terms": "Terms of Use (EULA)",
         "foot.support": "Support: support@matrixloom.com"
@@ -776,30 +798,31 @@
         "nav.screens": "界面预览",
         "nav.watch": "Apple Watch",
         "nav.pricing": "透明定价",
+        "nav.support": "技术支持",
         "nav.privacy": "隐私政策",
         "nav.cta": "App Store 下载",
         "hero.eyebrow": "零卖课 · 离线优先 · iOS & Apple Watch",
         "hero.title": "纯黑极简，<br/><span>专注每一次渐进超负荷。</span>",
-        "hero.lead": "专为从操课毕业的硬核撸铁党打造：150+ 动作全自由 PR 与 1RM 曲线、72 小时高精度人体肌肉疲劳热力图、Apple Watch 防表冠误触 0.5 秒极速打卡与智能心率恢复震动提醒。",
+        "hero.lead": "专为硬核力量训练者打造：150+ 动作全自由 PR 与 1RM 曲线、近 72 小时人体解剖训练负荷热力图、Apple Watch 防表冠误触 0.5 秒极速打卡与智能心率恢复震动提醒。",
         "hero.cta": "前往 App Store 下载",
         "hero.secondary": "了解 Apple Watch 端",
         "trust.1": "无需注册登录",
         "trust.2": "Apple HealthKit 集成",
         "trust.3": "本地 AES-256 加密相册",
-        "trust.4": "全球 5 语支持",
+        "trust.4": "5 语支持 · 1.0.3 升级 8 语",
         "feat.tag": "为铁馆深蹲架而生",
         "feat.title": "专注举铁所需的一切，拿掉所有打扰。",
         "feat.sub": "没有卖课弹窗、没有花哨社交。每一块卡片都为深色高对比度与组间单手盲操作打磨。",
         "f1.t": "全动作自由 PR & 1RM 曲线",
         "f1.d": "不止杠铃三大项！覆盖 150+ 力量动作及 10 秒新建自定义动作，自动追踪估算 1RM（Epley / Brzycki）、单次最大重量与单组最大容量。",
-        "f2.t": "72 小时人体解剖肌肉热力图",
-        "f2.d": "前后雕刻级肌肉解剖热力图搭配 28 天训练日历，一眼看穿哪个肌群已满血恢复、今天该练哪。",
+        "f2.t": "近 72 小时训练负荷热力图",
+        "f2.d": "前后雕刻级人体解剖热力图搭配 28 天训练日历，清晰呈现各肌群近 72 小时训练负荷分布，辅助安排今日分化。",
         "f3.t": "Apple Watch 防表冠误触打卡",
-        "f3.d": "推举中默认锁定数字表冠，彻底杜绝卧推手腕背屈误改重量；离线优先 Lamport 逻辑时钟幂等同步，绝不丢包重记。",
+        "f3.d": "推举中默认锁定数字表冠，减少卧推手腕背屈误改重量；离线组次优先暂存于手表本机，重连手机后自动合并同步。",
         "f4.t": "锁屏灵动岛 & IPF 配片计算器",
         "f4.d": "不解锁手机即可在锁屏与灵动岛看组数、倒计时并一键完成本组；内置 IPF 国际标准配色单边杠铃配片器。",
         "f5.t": "Apple 健康 & 智能心率恢复",
-        "f5.d": "手表实时读取心率，回落至目标阈值自动震动提示开下一组；力量训练与体重体脂自动同步至 Apple 健康。",
+        "f5.d": "经您授权后，手表读取实时心率提供组间恢复震动提醒，并可按需将已完成力量训练、体重与体脂率写入 Apple 健康。",
         "f6.t": "本地 AES-256 加密进度相册",
         "f6.d": "支持 Before / After 身材进度对比，所有照片仅加密存储于本机沙盒，绝不上传任何第三方服务器。",
         "scr.tag": "OLED 纯黑暗黑质感",
@@ -813,30 +836,42 @@
         "watch.b3": "智能心率恢复模式：心率回落至恢复阈值瞬间震动提醒开下一组",
         "watch.b4": "健身房高峰器械被占？右滑动作队列一键临时切换其他动作",
         "price.tag": "透明定价 · 慷慨免费版",
-        "price.title": "免费版即可无限记录，按需升级 Pro。",
-        "price.sub": "无限日常训练记录、150+ 动作库与杠铃配片器永久免费；升级 Pro 解锁全动作无限历史 PR 曲线、72h 热力图与手表心率提醒。",
+        "price.title": "免费版即可持续记组，按需升级 Pro。",
+        "price.sub": "日常无限记组、150+ 动作库、4 个自建计划、近 30 天历史与 PR、近 72 小时训练负荷图及配片器均免费使用；升级 Pro 解锁无限计划、30 天以外完整历史、长期 PR 曲线与战报主题。",
         "p1.name": "月度会员",
-        "p1.val": "¥12 <small>/ 月</small>",
-        "p1.desc": "按月灵活订阅，随时可在系统「设置 → Apple 账户 → 订阅」管理或取消。",
+        "p1.val": "$1.99 <small>/ 月（美区示例）</small>",
+        "p1.desc": "按月自动续订，周期结束前至少 24 小时可在系统「设置 → Apple 账户 → 订阅」取消。",
         "p2.badge": "主力推荐",
         "p2.name": "年度会员",
-        "p2.val": "¥68 <small>/ 年</small>",
-        "p2.desc": "折合约 ¥5.6/月，解锁全动作无限 PR 曲线、72h 肌肉热力图、心率恢复提醒与高清战报主题。",
+        "p2.val": "$9.99 <small>/ 年（美区示例）</small>",
+        "p2.desc": "解锁无限自建计划、完整训练历史、长期 PR 曲线与高清战报主题。",
         "p3.name": "永久买断",
-        "p3.val": "¥168 <small>一次性</small>",
-        "p3.desc": "一次付费终身有效，免费包含后续 V2 Apple Watch 传感器自动计次与 VBT 升级。",
+        "p3.val": "$24.99 <small>一次性（美区示例）</small>",
+        "p3.desc": "一次性非消耗型买断，永久解锁 Pro 功能。若原已有自动续订会员，升级买断后请记得在 Apple 账户订阅中手动取消原订阅。",
+        "price.note": "以上为美区 App Store 示例价格（目前主要在海外地区可售），请以您所在地区 App Store 应用内实付币种和价格为准。",
+        "sup.tag": "技术支持与换机备份",
+        "sup.title": "遇到问题或准备换新 iPhone？",
+        "sup.backup": "动作库与训练计划支持通过个人 iCloud 同步；训练日志、组次、PR、体测与加密进度照片仅存于本机。换机或抹掉设备前，请先在「设置 → 数据备份」手动导出 JSON 备份，并在新机导入核对无误后再清理旧机。",
+        "sup.contact": '私密技术支持邮箱：<a href="mailto:support@matrixloom.com" style="color:var(--green); font-weight:700;">support@matrixloom.com</a>（请附上铁迹版本、iOS/watchOS 版本与复现步骤，勿附私人照片）。完整存储说明请查阅 <a href="/privacy/?lang=zh" style="color:var(--green); font-weight:700;">隐私政策</a>。',
         "foot.privacy": "隐私政策",
         "foot.terms": "使用条款 (EULA)",
         "foot.support": "技术支持：support@matrixloom.com"
       }
     };
 
-    let currentLang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+    function detectInitialLang() {
+      const q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+      if (q.startsWith("zh")) return "zh";
+      if (q.startsWith("en")) return "en";
+      return (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+    }
+
+    let currentLang = detectInitialLang();
 
     function applyLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
-      const t = DICT[lang];
+      currentLang = lang === "zh" ? "zh" : "en";
+      document.documentElement.lang = currentLang === "zh" ? "zh-Hans" : "en";
+      const t = DICT[currentLang];
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
         if (t[k]) el.textContent = t[k];
@@ -846,7 +881,10 @@
         if (t[k]) el.innerHTML = t[k];
       });
       document.getElementById("langToggle").textContent = t.toggle;
-      const folder = lang === "zh" ? "zh" : "en";
+      document.getElementById("navPrivacyLink").href = `/privacy/?lang=${currentLang}`;
+      document.getElementById("footPrivacyLink").href = `/privacy/?lang=${currentLang}`;
+      document.getElementById("footTermsLink").href = `/terms/?lang=${currentLang}`;
+      const folder = currentLang === "zh" ? "zh" : "en";
       document.getElementById("heroPhoneImg").src = `/images/${folder}/01_home.jpg`;
       document.getElementById("heroWatchImg").src = `/images/${folder}/watch_01.png`;
       document.getElementById("watchImg1").src = `/images/${folder}/watch_01.png`;

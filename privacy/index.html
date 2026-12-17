@@ -1,50 +1,193 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>隐私政策 Privacy Policy · 铁迹 IronPulse</title>
+  <title>Privacy Policy · IronPulse</title>
   <style>
-    :root { --bg: #0a0b0e; --card: #15171d; --green: #2ee67a; --text: #f4f6fa; --muted: #a4acb9; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
-    h1 { font-size: 32px; margin-bottom: 6px; }
-    .meta { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
-    h2 { font-size: 19px; color: var(--green); margin-top: 28px; }
+    :root { --bg: #0a0b0e; --card: #15171d; --green: #2ee67a; --text: #f4f6fa; --muted: #a4acb9; --border: rgba(255,255,255,0.09); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    .wrap { max-width: 800px; margin: 0 auto; padding: 36px 24px 80px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .back { color: var(--green); text-decoration: none; font-size: 14px; font-weight: 700; }
+    .back:hover { text-decoration: underline; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn { appearance: none; background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: var(--green); color: #050806; border-color: var(--green); }
+    h1 { font-size: 30px; margin: 0 0 6px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .callout { background: var(--card); border: 1px solid rgba(46,230,122,0.28); border-radius: 14px; padding: 16px 18px; margin: 18px 0 24px; font-size: 14.5px; color: #dbe7df; }
+    h2 { font-size: 19px; color: var(--green); margin-top: 28px; margin-bottom: 8px; }
     p, li { color: var(--muted); font-size: 15px; }
-    a { color: var(--green); }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>铁迹（IronPulse）隐私政策 / Privacy Policy</h1>
-    <div class="meta">生效日期 Effective Date: 2026-12-07 · 运营方 Operator: MatrixLoom (matrixloom.com)</div>
+    <div class="topbar">
+      <a class="back" id="backLink" href="/">← Back to IronPulse</a>
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="zh">简体中文</button>
+      </div>
+    </div>
 
-    <h2>1. 我们如何处理您的数据（零服务器采集原则）</h2>
-    <p>《铁迹（IronPulse）》秉持极简与本地隐私优先原则。我们不运营任何采集或存储用户训练数据的自有后端服务器，不植入任何第三方广告 SDK 或跨应用行为追踪工具。</p>
-    <ul>
-      <li><strong>训练记录与身体维度</strong>：默认仅存储于您的本地设备及您个人的 Apple iCloud 私有数据库（CloudKit Private Database），开发者无法查看或导出您的个人训练记录。</li>
-      <li><strong>本地加密进度相册</strong>：您在「维度」模块导入的身材进度对比照片使用本地 AES-GCM 256 位加密算法存储于应用私有沙盒中，不写入公开系统相册，亦不上传至任何服务器。</li>
-    </ul>
+    <h1 id="title">IronPulse Privacy Policy</h1>
+    <div class="meta" id="meta">Effective Date: December 17, 2026 · Operator: MatrixLoom (matrixloom.com) · Support: support@matrixloom.com</div>
 
-    <h2>2. Apple Health（HealthKit）数据声明</h2>
-    <p>在获得您的明确系统授权后，本应用仅用于以下功能目的读写 Apple Health 数据：</p>
-    <ul>
-      <li>读取实时心率（Apple Watch 端用于组间「智能心率恢复」震动提醒与训练平均心率展示）；</li>
-      <li>写入您的传统力量训练记录、活动能量消耗以及体重/体脂数据至 Apple Health。</li>
-    </ul>
-    <p>我们严格遵守 Apple HealthKit 规范：绝不将任何 HealthKit 数据用于广告、营销、数据经纪或向第三方披露。</p>
+    <div class="callout" id="callout">
+      <strong>Core Commitment:</strong> IronPulse is a local-first strength training tracker with no developer-run backend servers, no ads, and no cross-app tracking SDKs. Workout logs, sets, PR history, body measurements, and encrypted progress photos are stored locally on your device — please use manual JSON backup before switching devices.
+    </div>
 
-    <h2>3. 内购与订阅信息</h2>
-    <p>所有订阅（月度/年度会员）与永久买断交易均完全由 Apple App Store（StoreKit 2）处理，我们无法获取您的银行卡、Apple ID 密码或账单信息。</p>
+    <div id="content">
+      <h2>1. Data Storage &amp; Sync Scope</h2>
+      <p>We do not collect, transmit, sell, or store your personal training data on developer servers. Different data types follow distinct storage boundaries:</p>
+      <ul>
+        <li><strong>Exercise Catalog &amp; Workout Plans:</strong> Custom exercise definitions and workout plans may sync across your personal Apple devices via your private Apple iCloud (CloudKit Private Database) container when enabled. MatrixLoom cannot access your private iCloud data.</li>
+        <li><strong>Workout Logs, Sets, PRs &amp; Body Measurements (Local-Only):</strong> Completed workout sessions, set histories, PR records, and body measurement logs are stored strictly in your device's local database and are excluded from automatic workout-log iCloud sync. Do not rely on iCloud to automatically restore workout history on a new iPhone.</li>
+        <li><strong>AES-256-GCM Encrypted Progress Photos (Local-Only):</strong> Physique progress photos imported into Body Metrics are encrypted locally using AES-256-GCM inside the app's private sandbox, are not written to the public Photos library, and are never uploaded to servers.</li>
+      </ul>
 
-    <h2>4. 数据删除与联系我们</h2>
-    <p>您随时可以在应用内删除单条训练/维度记录或卸载应用以彻底清除本地数据，并可在系统「设置 → Apple 账户 → iCloud」中管理或清除 iCloud 私有备份。如有任何隐私疑问，请联系：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a>。</p>
+      <h2>2. Switching Devices — Manual JSON Backup &amp; Restore Guide</h2>
+      <p>Because workout history and body logs remain on-device, follow these steps before upgrading, resetting, or switching your iPhone:</p>
+      <ol>
+        <li>On your current iPhone, open <strong>IronPulse → Settings → Data Backup</strong> and tap <strong>Export JSON Backup</strong>.</li>
+        <li>Save the exported JSON file to Apple Files, an encrypted local drive, or AirDrop it directly to your new iPhone (note: exported JSON backups contain your training logs and are managed by you outside the app).</li>
+        <li>On your new iPhone, install IronPulse, open <strong>Settings → Data Backup → Import JSON Backup</strong>, and verify your sessions and PRs are restored before wiping or selling your old device.</li>
+      </ol>
 
-    <hr style="border-color: rgba(255,255,255,0.08); margin: 36px 0;" />
+      <h2>3. Apple Health (HealthKit) Integration</h2>
+      <p>HealthKit integration is completely optional and requires your explicit system authorization:</p>
+      <ul>
+        <li><strong>Read:</strong> Live heart rate on Apple Watch for Smart Heart-Rate Recovery alerts and session heart-rate display.</li>
+        <li><strong>Write (Optional):</strong> Completed strength training workouts, active energy, and — when explicitly enabled and authorized in Body Metrics — body weight and body fat percentage to Apple Health.</li>
+      </ul>
+      <p>We strictly comply with Apple HealthKit guidelines: HealthKit data is never used for advertising, marketing, data brokering, or shared with third parties.</p>
 
-    <h2>English Summary</h2>
-    <p>IronPulse (by MatrixLoom) is a privacy-first strength training tracker. We do not collect, sell, or track your personal workout data on third-party servers. Workout logs stay on your device and your private Apple iCloud container. Progress photos are encrypted locally on-device with AES-256-GCM. Apple HealthKit data is read/written strictly with your consent for workout logging and heart-rate recovery alerts and is never shared with third parties. Contact: <a href="mailto:support@matrixloom.com">support@matrixloom.com</a>.</p>
+      <h2>4. In-App Purchases &amp; Subscriptions</h2>
+      <p>All Monthly/Yearly subscriptions and Lifetime Pro purchases are processed directly by Apple App Store via StoreKit 2. MatrixLoom never receives your payment card, billing address, or Apple Account password.</p>
+
+      <h2>5. Deletion &amp; Contact</h2>
+      <p>You can delete individual sessions or measurements inside IronPulse or uninstall the app to remove all local app data. Questions? Contact private support at <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> (please avoid attaching private physique photos or full personal JSON backups unless requested).</p>
+    </div>
+
+    <footer>
+      <span><a id="termsLink" href="/terms">Terms of Use (EULA)</a> · <a href="https://apps.apple.com/app/id6843882263" target="_blank" rel="noopener">App Store</a></span>
+      <span>© 2026 MatrixLoom · <a href="mailto:support@matrixloom.com">support@matrixloom.com</a></span>
+    </footer>
   </div>
+
+  <script>
+    const I18N = {
+      en: {
+        htmlLang: "en",
+        docTitle: "Privacy Policy · IronPulse",
+        back: "← Back to IronPulse",
+        terms: "Terms of Use (EULA)",
+        title: "IronPulse Privacy Policy",
+        meta: "Effective Date: December 17, 2026 · Operator: MatrixLoom (matrixloom.com) · Support: support@matrixloom.com",
+        callout: "<strong>Core Commitment:</strong> IronPulse is a local-first strength training tracker with no developer-run backend servers, no ads, and no cross-app tracking SDKs. Workout logs, sets, PR history, body measurements, and encrypted progress photos are stored locally on your device — please use manual JSON backup before switching devices.",
+        html: `
+          <h2>1. Data Storage &amp; Sync Scope</h2>
+          <p>We do not collect, transmit, sell, or store your personal training data on developer servers. Different data types follow distinct storage boundaries:</p>
+          <ul>
+            <li><strong>Exercise Catalog &amp; Workout Plans:</strong> Custom exercise definitions and workout plans may sync across your personal Apple devices via your private Apple iCloud (CloudKit Private Database) container when enabled. MatrixLoom cannot access your private iCloud data.</li>
+            <li><strong>Workout Logs, Sets, PRs &amp; Body Measurements (Local-Only):</strong> Completed workout sessions, set histories, PR records, and body measurement logs are stored strictly in your device's local database and are excluded from automatic workout-log iCloud sync. Do not rely on iCloud to automatically restore workout history on a new iPhone.</li>
+            <li><strong>AES-256-GCM Encrypted Progress Photos (Local-Only):</strong> Physique progress photos imported into Body Metrics are encrypted locally using AES-256-GCM inside the app's private sandbox, are not written to the public Photos library, and are never uploaded to servers.</li>
+          </ul>
+          <h2>2. Switching Devices — Manual JSON Backup &amp; Restore Guide</h2>
+          <p>Because workout history and body logs remain on-device, follow these steps before upgrading, resetting, or switching your iPhone:</p>
+          <ol>
+            <li>On your current iPhone, open <strong>IronPulse → Settings → Data Backup</strong> and tap <strong>Export JSON Backup</strong>.</li>
+            <li>Save the exported JSON file to Apple Files, an encrypted local drive, or AirDrop it directly to your new iPhone (note: exported JSON backups contain your training logs and are managed by you outside the app).</li>
+            <li>On your new iPhone, install IronPulse, open <strong>Settings → Data Backup → Import JSON Backup</strong>, and verify your sessions and PRs are restored before wiping or selling your old device.</li>
+          </ol>
+          <h2>3. Apple Health (HealthKit) Integration</h2>
+          <p>HealthKit integration is completely optional and requires your explicit system authorization:</p>
+          <ul>
+            <li><strong>Read:</strong> Live heart rate on Apple Watch for Smart Heart-Rate Recovery alerts and session heart-rate display.</li>
+            <li><strong>Write (Optional):</strong> Completed strength training workouts, active energy, and — when explicitly enabled and authorized in Body Metrics — body weight and body fat percentage to Apple Health.</li>
+          </ul>
+          <p>We strictly comply with Apple HealthKit guidelines: HealthKit data is never used for advertising, marketing, data brokering, or shared with third parties.</p>
+          <h2>4. In-App Purchases &amp; Subscriptions</h2>
+          <p>All Monthly/Yearly subscriptions and Lifetime Pro purchases are processed directly by Apple App Store via StoreKit 2. MatrixLoom never receives your payment card, billing address, or Apple Account password.</p>
+          <h2>5. Deletion &amp; Contact</h2>
+          <p>You can delete individual sessions or measurements inside IronPulse or uninstall the app to remove all local app data. Questions? Contact private support at <a href="mailto:support@matrixloom.com">support@matrixloom.com</a> (please avoid attaching private physique photos or full personal JSON backups unless requested).</p>
+        `
+      },
+      zh: {
+        htmlLang: "zh-CN",
+        docTitle: "隐私政策 · 铁迹 IronPulse",
+        back: "← 返回铁迹 IronPulse 首页",
+        terms: "使用条款 (EULA)",
+        title: "铁迹（IronPulse）隐私政策",
+        meta: "生效日期：2026 年 12 月 17 日 · 运营方：MatrixLoom (matrixloom.com) · 支持邮箱：support@matrixloom.com",
+        callout: "<strong>核心承诺：</strong>《铁迹（IronPulse）》坚持本地隐私优先原则，不运营任何采集用户训练数据的后端服务器，无广告、无第三方行为追踪 SDK。训练记录、组次、PR、体测日志与加密进度照片均仅存储在您的本机设备中，换机前请务必手动导出 JSON 备份。",
+        html: `
+          <h2>1. 数据存储与同步范围说明</h2>
+          <p>我们不会向开发者或任何第三方服务器收集、上传或出售您的个人训练数据。不同类型的数据遵循明确分开的存储边界：</p>
+          <ul>
+            <li><strong>动作库与训练计划：</strong>自定义动作与训练计划在开启系统同步时，可通过您个人的 Apple iCloud 私有数据库（CloudKit Private Database）在您本人登录同一 Apple 账户的设备间同步，开发者无法读取。</li>
+            <li><strong>训练记录、组次、PR 与身体维度（仅本机存储）：</strong>全部已完成训练会话、组次明细、PR 历史与体测记录均仅保存在您当前设备的本地数据库中，不通过 iCloud 自动同步或跨设备自动恢复。</li>
+            <li><strong>本地 AES-256-GCM 加密进度相册（仅本机存储）：</strong>您在「维度」模块导入的身材进度对比照片采用 AES-256-GCM 本地加密保存于应用私有沙盒中，不写入公开系统相册，也不上传至任何服务器。</li>
+          </ul>
+          <h2>2. 换机迁移与手动 JSON 备份/恢复指引</h2>
+          <p>由于训练历史与体测日志仅存于本机，请在更换手机、抹掉设备或重装前按以下步骤手动备份：</p>
+          <ol>
+            <li>在旧 iPhone 上打开 <strong>铁迹 → 设置 → 数据备份</strong>，点击<strong>导出 JSON 备份</strong>。</li>
+            <li>将导出的 JSON 文件妥善保存至 Apple「文件」App、本地加密存储或通过隔空投送发送至新 iPhone（导出的外部副本由您自行保管）。</li>
+            <li>在新 iPhone 安装铁迹后，进入<strong>设置 → 数据备份 → 导入 JSON 备份</strong>，核对训练记录与 PR 恢复无误后再清理旧设备。</li>
+          </ol>
+          <h2>3. Apple Health（HealthKit）数据声明</h2>
+          <p>Apple 健康集成为完全可选功能，仅在获得您的明确系统授权后按需读写：</p>
+          <ul>
+            <li><strong>读取：</strong>Apple Watch 端实时心率，用于组间「智能心率恢复」震动提醒与训练心率展示；</li>
+            <li><strong>写入（可选）：</strong>已完成的力量训练记录、活动能量消耗，以及在您于体测页明确授权并开启同步后写入体重与体脂率至 Apple 健康。</li>
+          </ul>
+          <p>我们严格遵守 Apple HealthKit 规范：绝不将任何 HealthKit 数据用于广告、营销、数据经纪或向第三方披露。</p>
+          <h2>4. 应用内购买与订阅</h2>
+          <p>所有月度/年度订阅与永久买断交易均完全由 Apple App Store（StoreKit 2）直接处理，我们无法获取您的银行卡、Apple 账户密码或账单信息。</p>
+          <h2>5. 数据删除与联系我们</h2>
+          <p>您可随时在应用内删除单条训练或体测记录，或卸载应用以彻底清除本机应用数据。如有任何隐私疑问，请联系私密支持邮箱：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a>（请勿主动发送私人身材照片或完整个人 JSON 备份）。</p>
+        `
+      }
+    };
+
+    function detectLang() {
+      const q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+      if (q.startsWith("zh")) return "zh";
+      if (q.startsWith("en")) return "en";
+      return "en";
+    }
+
+    function applyLang(lang, updateUrl) {
+      const code = lang === "zh" ? "zh" : "en";
+      const t = I18N[code];
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+      document.getElementById("backLink").textContent = t.back;
+      document.getElementById("backLink").href = "/?lang=" + code;
+      document.getElementById("termsLink").textContent = t.terms;
+      document.getElementById("termsLink").href = "/terms/?lang=" + code;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("meta").textContent = t.meta;
+      document.getElementById("callout").innerHTML = t.callout;
+      document.getElementById("content").innerHTML = t.html;
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === code));
+      if (updateUrl && window.history && window.history.replaceState) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", code);
+        window.history.replaceState({}, "", u.toString());
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => applyLang(btn.dataset.lang, true)));
+    applyLang(detectLang(), false);
+  </script>
 </body>
 </html>
